@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>PAP-EAM | Enterprise Asset Management · Panasonic PAPVN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#08192d;--navy2:#0f2744;--navy3:#163352;
+  --blue:#1565c0;--blue2:#1976d2;--blue3:#42a5f5;
+  --accent:#00b4cc;--accent2:#00d4f0;
+  --green:#1b5e20;--green2:#2e7d32;--green3:#43a047;
+  --amber:#bf360c;--amber2:#e64a19;--amber3:#ff7043;
+  --red:#b71c1c;--red2:#c62828;--red3:#ef5350;
+  --gray50:#f8fafc;--gray100:#f1f5f9;--gray200:#e2e8f0;
+  --gray300:#cbd5e1;--gray400:#94a3b8;--gray500:#64748b;
+  --gray700:#334155;--gray800:#1e293b;--gray900:#0f172a;
+  --white:#ffffff;--sidebar:236px;
+  --radius:10px;--radius-sm:7px;--radius-xs:5px;
+  --shadow:0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.06);
+  --shadow-md:0 4px 16px rgba(0,0,0,.10);
+  --shadow-lg:0 20px 60px rgba(0,0,0,.18);
+  --font:'DM Sans',system-ui,sans-serif;
+  --mono:'DM Mono',monospace;
+}
+body{font-family:var(--font);background:var(--gray100);color:var(--gray900);font-size:13px;line-height:1.5;overflow:hidden;height:100vh}
+
+/* ── SIDEBAR ── */
+#sidebar{
+  position:fixed;left:0;top:0;bottom:0;width:var(--sidebar);
+  background:var(--navy);display:flex;flex-direction:column;z-index:50;
+  border-right:1px solid rgba(255,255,255,.06);
+}
+.logo{padding:18px 16px 14px;border-bottom:1px solid rgba(255,255,255,.08)}
+.logo-mark{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.logo-icon{width:32px;height:32px;background:linear-gradient(135deg,var(--accent),var(--blue2));
+  border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.logo-name{font-size:15px;font-weight:700;color:#fff;letter-spacing:.3px}
+.logo-sub{font-size:9px;color:rgba(255,255,255,.4);letter-spacing:.5px;text-transform:uppercase}
+.logo-badge{display:inline-flex;align-items:center;gap:4px;background:rgba(0,180,204,.15);
+  border:1px solid rgba(0,180,204,.3);color:var(--accent2);font-size:9px;font-weight:600;
+  padding:2px 8px;border-radius:10px;margin-top:6px}
+.logo-badge::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--accent2);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+.nav-section{padding:12px 16px 4px;font-size:9px;font-weight:700;
+  color:rgba(255,255,255,.25);letter-spacing:1.4px;text-transform:uppercase}
+.nav-item{display:flex;align-items:center;gap:10px;padding:8px 16px;cursor:pointer;
+  color:rgba(255,255,255,.55);font-size:12px;border-left:3px solid transparent;
+  transition:all .15s;position:relative;text-decoration:none}
+.nav-item:hover{background:rgba(255,255,255,.05);color:rgba(255,255,255,.85)}
+.nav-item.active{background:rgba(0,180,204,.08);color:#fff;border-left-color:var(--accent)}
+.nav-icon{width:20px;text-align:center;font-size:14px;flex-shrink:0}
+.nav-label{display:flex;flex-direction:column}
+.nav-en{font-size:12px;font-weight:500;line-height:1.3}
+.nav-vi{font-size:9px;opacity:.45;line-height:1.2}
+.nav-badge{margin-left:auto;background:var(--red2);color:#fff;
+  font-size:9px;font-weight:700;padding:1px 6px;border-radius:8px;flex-shrink:0}
+
+.sidebar-footer{margin-top:auto;padding:12px 16px;border-top:1px solid rgba(255,255,255,.08)}
+.user-card{display:flex;align-items:center;gap:9px}
+.user-av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--blue2),var(--accent));
+  display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;flex-shrink:0}
+.user-name{font-size:11px;font-weight:600;color:rgba(255,255,255,.8)}
+.user-role{font-size:9px;color:rgba(255,255,255,.35);text-transform:capitalize}
+.logout-btn{margin-left:auto;background:rgba(255,255,255,.07);border:none;
+  color:rgba(255,255,255,.4);padding:4px 8px;border-radius:5px;cursor:pointer;font-size:9px;font-family:var(--font)}
+.logout-btn:hover{color:rgba(255,255,255,.7);background:rgba(255,255,255,.12)}
+
+/* ── MAIN ── */
+#main{margin-left:var(--sidebar);height:100vh;display:flex;flex-direction:column;overflow:hidden}
+#topbar{background:var(--white);border-bottom:1px solid var(--gray200);
+  padding:0 20px;height:48px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;
+  box-shadow:0 1px 0 var(--gray100)}
+.tb-left{display:flex;flex-direction:column}
+.tb-en{font-size:13px;font-weight:700;color:var(--gray900);line-height:1.3}
+.tb-vi{font-size:9px;color:var(--gray400);line-height:1.2}
+.tb-right{display:flex;align-items:center;gap:6px}
+.tb-pill{background:var(--gray100);color:var(--gray500);font-size:10px;
+  padding:3px 9px;border-radius:9px;font-weight:500;border:1px solid var(--gray200)}
+.tb-pill.live{background:#e0f7fa;color:#006064;border-color:#b2ebf2}
+.tb-pill.us{background:#e8eaf6;color:#3949ab;border-family:var(--mono);font-family:var(--mono);font-size:9px}
+
+#content{flex:1;overflow-y:auto;padding:18px 20px}
+.page{display:none;animation:fadeIn .2s ease}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* ── CARDS ── */
+.card{background:var(--white);border:1px solid var(--gray200);border-radius:var(--radius);
+  padding:14px 16px;margin-bottom:12px;box-shadow:var(--shadow)}
+.card-hd{font-size:12px;font-weight:700;color:var(--gray700);margin-bottom:11px;
+  display:flex;align-items:center;justify-content:space-between}
+.card-hd-en{font-weight:700}
+.card-hd-vi{font-size:9px;color:var(--gray400);font-weight:400;margin-left:5px}
+
+/* ── STAT GRID ── */
+.sg4{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:12px}
+.sg3{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:12px}
+.sg2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sc{background:var(--white);border:1px solid var(--gray200);border-radius:var(--radius);
+  padding:12px 14px;box-shadow:var(--shadow)}
+.sc-label{font-size:10px;font-weight:600;color:var(--gray500)}
+.sc-vi{font-size:9px;color:var(--gray300);margin-bottom:2px}
+.sc-val{font-size:24px;font-weight:800;line-height:1.1;margin:2px 0 2px}
+.sc-sub{font-size:9px;color:var(--gray400)}
+.c-green{color:var(--green3)}.c-amber{color:var(--amber3)}.c-red{color:var(--red3)}.c-blue{color:var(--blue2)}.c-gray{color:var(--gray500)}
+
+/* ── MACHINE GRID ── */
+.mgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.mc{border-radius:9px;padding:10px 8px;cursor:pointer;text-align:center;
+  border:1.5px solid transparent;transition:all .18s;position:relative}
+.mc:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+.mc.good{background:#f0fdf4;border-color:#bbf7d0}
+.mc.warn{background:#fffbeb;border-color:#fed7aa;cursor:pointer}
+.mc.warn:hover{background:#fff7ed}
+.mc.stop{background:#fff1f2;border-color:#fecdd3}
+.mc.idle{background:var(--gray50);border-color:var(--gray200)}
+.mc-dot{width:8px;height:8px;border-radius:50%;margin:0 auto 5px}
+.mc-id{font-size:11px;font-weight:700;margin-bottom:2px}
+.mc-oee{font-size:13px;font-weight:800;margin:2px 0}
+.mc-st{font-size:9px;opacity:.7}
+.dot-g{background:#22c55e}.dot-a{background:#f97316}.dot-r{background:#ef4444}.dot-i{background:#94a3b8}
+.mc-tip{position:absolute;top:-28px;left:50%;transform:translateX(-50%);
+  background:var(--gray800);color:#fff;font-size:9px;padding:3px 8px;border-radius:5px;
+  white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s;z-index:10}
+.mc.warn:hover .mc-tip{opacity:1}
+
+/* ── TABLE ── */
+.tbl-wrap{background:var(--white);border:1px solid var(--gray200);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{background:var(--gray50);font-size:10px;font-weight:700;color:var(--gray500);
+  text-align:left;padding:7px 10px;border-bottom:1px solid var(--gray200)}
+.tbl th .th-vi{font-weight:400;opacity:.6;font-size:9px;display:block}
+.tbl td{padding:7px 10px;border-bottom:1px solid var(--gray100);font-size:11px;vertical-align:middle}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr:hover td{background:var(--gray50)}
+.tbl .mono{font-family:var(--mono);font-size:10px;color:var(--blue2);font-weight:500}
+
+/* ── BADGES ── */
+.bdg{display:inline-flex;align-items:center;font-size:9px;font-weight:700;padding:2px 7px;border-radius:7px;letter-spacing:.2px}
+.bdg-g{background:#dcfce7;color:#166534}.bdg-a{background:#fff7ed;color:#9a3412}
+.bdg-r{background:#fee2e2;color:#991b1b}.bdg-b{background:#dbeafe;color:#1d4ed8}
+.bdg-p{background:#f3e8ff;color:#6b21a8}.bdg-gr{background:var(--gray100);color:var(--gray500)}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;gap:5px;padding:6px 13px;border-radius:var(--radius-sm);
+  font-size:11px;font-weight:600;cursor:pointer;border:none;transition:all .15s;font-family:var(--font)}
+.btn-primary{background:var(--blue2);color:#fff}.btn-primary:hover{background:var(--blue)}
+.btn-secondary{background:var(--gray100);color:var(--gray700);border:1px solid var(--gray200)}
+.btn-secondary:hover{background:var(--gray200)}
+.btn-success{background:#dcfce7;color:#166534;border:1px solid #bbf7d0}
+.btn-danger{background:#fee2e2;color:#991b1b}
+.btn-accent{background:var(--accent);color:#fff}.btn-accent:hover{background:var(--blue2)}
+.btn-sm{padding:3px 9px;font-size:10px}
+
+/* ── PROGRESS ── */
+.prog{height:5px;background:var(--gray200);border-radius:3px;overflow:hidden}
+.prog-bar{height:100%;border-radius:3px;transition:width .4s}
+
+/* ── FORM ── */
+.fg{margin-bottom:11px}
+.fl{display:block;font-size:11px;font-weight:600;color:var(--gray700);margin-bottom:3px}
+.fl-vi{font-size:9px;color:var(--gray400);font-weight:400}
+.fi{width:100%;padding:7px 10px;border:1px solid var(--gray200);border-radius:var(--radius-sm);
+  font-size:11px;outline:none;color:var(--gray900);background:var(--white);font-family:var(--font);transition:border .15s}
+.fi:focus{border-color:var(--blue2);box-shadow:0 0 0 3px rgba(25,118,210,.1)}
+.fr2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* ── MODAL ── */
+#overlay{position:fixed;inset:0;background:rgba(8,25,45,.55);display:none;
+  align-items:center;justify-content:center;z-index:200;backdrop-filter:blur(3px)}
+#overlay.show{display:flex}
+.modal{background:var(--white);border-radius:14px;width:500px;max-height:88vh;
+  overflow-y:auto;box-shadow:var(--shadow-lg);animation:modalIn .22s cubic-bezier(.34,1.56,.64,1)}
+@keyframes modalIn{from{transform:scale(.93);opacity:0}to{transform:scale(1);opacity:1}}
+.mh{padding:16px 18px 12px;border-bottom:1px solid var(--gray200);
+  display:flex;align-items:flex-start;justify-content:space-between}
+.mh-en{font-size:14px;font-weight:700}
+.mh-vi{font-size:10px;color:var(--gray400);margin-top:1px}
+.mx{cursor:pointer;color:var(--gray400);font-size:20px;line-height:1;padding:0 4px;border-radius:4px}
+.mx:hover{background:var(--gray100);color:var(--gray700)}
+.mb{padding:16px 18px}
+.mf{padding:11px 18px;border-top:1px solid var(--gray200);display:flex;justify-content:flex-end;gap:8px}
+
+/* ── TOAST ── */
+#toast-stack{position:fixed;top:14px;right:14px;z-index:300;display:flex;flex-direction:column;gap:6px;pointer-events:none}
+.toast{background:var(--white);border:1px solid var(--gray200);border-radius:10px;
+  padding:10px 14px;font-size:11px;box-shadow:var(--shadow-md);min-width:240px;
+  animation:toastIn .2s ease;display:flex;align-items:flex-start;gap:8px}
+.toast-en{font-weight:600;font-size:11px;color:var(--gray800)}
+.toast-vi{font-size:10px;color:var(--gray500);margin-top:1px}
+@keyframes toastIn{from{transform:translateX(110%);opacity:0}to{transform:translateX(0);opacity:1}}
+
+/* ── SECTION HEADER ── */
+.sec-hd{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:13px}
+.sec-title-en{font-size:15px;font-weight:800;color:var(--gray900)}
+.sec-title-vi{font-size:10px;color:var(--gray400);margin-top:2px}
+
+/* ── DETAIL ROW ── */
+.dr{display:flex;justify-content:space-between;align-items:center;
+  padding:6px 0;border-bottom:1px solid var(--gray100);font-size:11px}
+.dr:last-child{border-bottom:none}
+.dr-lbl{font-size:10px;color:var(--gray400)}
+
+/* ── TIMELINE ── */
+.tl{display:flex;gap:10px;margin-bottom:9px}
+.tl-dot{width:9px;height:9px;border-radius:50%;margin-top:3px;flex-shrink:0}
+.tl-en{font-size:11px;font-weight:600}
+.tl-vi{font-size:10px;color:var(--gray400)}
+
+/* ── INFO BAR ── */
+.info-bar{border-radius:8px;padding:9px 13px;margin-bottom:11px;font-size:11px;
+  display:flex;gap:9px;align-items:flex-start;line-height:1.5}
+.info-i{background:#e0f7fa;border:1px solid #b2ebf2;color:#006064}
+.info-w{background:#fff3e0;border:1px solid #ffe0b2;color:#bf360c}
+.info-s{background:#f0fdf4;border:1px solid #bbf7d0;color:#166534}
+
+/* ── OEE BAR ── */
+.oee-mini{display:flex;height:8px;border-radius:4px;overflow:hidden;gap:1px;margin-top:4px}
+
+/* ── BREADCRUMB ── */
+.bc{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--gray400);margin-bottom:12px}
+.bc a{color:var(--blue2);cursor:pointer;text-decoration:none}
+.bc a:hover{text-decoration:underline}
+
+/* ── RISK CARD ── */
+.risk-card{background:var(--white);border:1px solid var(--gray200);border-radius:var(--radius);
+  padding:14px 16px;margin-bottom:10px;box-shadow:var(--shadow);border-left-width:4px}
+
+/* ── CHECKLIST ── */
+.chk-row{display:flex;align-items:center;gap:9px;padding:5px 0;border-bottom:1px solid var(--gray100);font-size:11px}
+.chk-row:last-child{border-bottom:none}
+.chk-sel{border:1px solid var(--gray200);border-radius:5px;padding:2px 6px;font-size:10px;font-family:var(--font);background:var(--white);cursor:pointer}
+
+/* ── CHART BARS (CSS only) ── */
+.bar-chart{display:flex;flex-direction:column;gap:8px}
+.bar-row{display:flex;align-items:center;gap:8px}
+.bar-label{font-size:10px;color:var(--gray700);width:160px;flex-shrink:0;text-align:right}
+.bar-track{flex:1;height:18px;background:var(--gray100);border-radius:4px;overflow:hidden;position:relative}
+.bar-fill{height:100%;border-radius:4px;transition:width .6s cubic-bezier(.34,1.1,.64,1);display:flex;align-items:center;justify-content:flex-end;padding-right:6px}
+.bar-val{font-size:9px;font-weight:700;color:#fff}
+
+/* ── LOGIN ── */
+#login-page{position:fixed;inset:0;background:linear-gradient(135deg,#08192d 0%,#0f2744 50%,#1251a3 100%);
+  display:flex;align-items:center;justify-content:center;z-index:500}
+.login-card{background:var(--white);border-radius:16px;padding:36px 38px;width:380px;box-shadow:0 32px 80px rgba(0,0,0,.3)}
+.login-logo{text-align:center;margin-bottom:26px}
+.login-icon{width:52px;height:52px;background:linear-gradient(135deg,var(--accent),var(--blue2));
+  border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 10px}
+.login-title{font-size:20px;font-weight:800;color:var(--gray900)}
+.login-sub{font-size:11px;color:var(--gray400);margin-top:3px}
+.login-err{background:#fee2e2;color:#991b1b;font-size:11px;padding:8px 12px;
+  border-radius:7px;margin-bottom:14px;border:1px solid #fecaca}
+.login-demo{background:var(--gray50);border-radius:8px;padding:10px 13px;margin-top:16px;font-size:10px;color:var(--gray500)}
+.login-demo b{color:var(--gray700)}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--gray300);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--gray400)}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login-page">
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="login-icon">⚙</div>
+      <div class="login-title">PAP – EAM</div>
+      <div class="login-sub">Enterprise Asset Management · Panasonic PAPVN</div>
+    </div>
+    <div id="login-err" class="login-err" style="display:none"></div>
+    <div class="fg">
+      <label class="fl">Username · Tên đăng nhập</label>
+      <input class="fi" id="un" placeholder="qt_manager" value="qt_manager" autocomplete="off"/>
+    </div>
+    <div class="fg">
+      <label class="fl">Password · Mật khẩu</label>
+      <input class="fi" type="password" id="pw" placeholder="••••••••" value="Manager@2024!"/>
+    </div>
+    <button class="btn btn-primary" style="width:100%;justify-content:center;padding:9px;font-size:13px" onclick="doLogin()">🔐 Sign In · Đăng nhập</button>
+    <div class="login-demo">
+      <b>Demo accounts:</b><br/>
+      qt_manager / Manager@2024! &nbsp;·&nbsp; tech_minh / Tech@2024!<br/>
+      admin / Admin@2024! &nbsp;·&nbsp; operator1 / Op@2024!
+    </div>
+  </div>
+</div>
+
+<!-- APP SHELL -->
+<div id="app" style="display:none">
+
+<!-- SIDEBAR -->
+<div id="sidebar">
+  <div class="logo">
+    <div class="logo-mark">
+      <div class="logo-icon">⚙</div>
+      <div><div class="logo-name">PAP – EAM</div><div class="logo-sub">Asset Management</div></div>
+    </div>
+    <div class="logo-badge">● Live System · Hệ thống thật</div>
+  </div>
+
+  <div class="nav-section">Overview · Tổng quan</div>
+  <div class="nav-item active" data-page="dashboard" onclick="nav(this)">
+    <span class="nav-icon">📊</span>
+    <div class="nav-label"><span class="nav-en">Machine Status</span><span class="nav-vi">Trạng thái máy móc</span></div>
+  </div>
+  <div class="nav-item" data-page="oee" onclick="nav(this)">
+    <span class="nav-icon">📉</span>
+    <div class="nav-label"><span class="nav-en">OEE Dashboard</span><span class="nav-vi">Phân tích hiệu suất</span></div>
+  </div>
+
+  <div class="nav-section">Assets · Tài sản</div>
+  <div class="nav-item" data-page="assets" onclick="nav(this)">
+    <span class="nav-icon">🏭</span>
+    <div class="nav-label"><span class="nav-en">Asset Registry</span><span class="nav-vi">Danh mục tài sản</span></div>
+  </div>
+
+  <div class="nav-section">Maintenance · Bảo trì</div>
+  <div class="nav-item" data-page="inspection" onclick="nav(this)">
+    <span class="nav-icon">🔍</span>
+    <div class="nav-label"><span class="nav-en">Periodic Inspection</span><span class="nav-vi">Kiểm tra định kỳ</span></div>
+  </div>
+  <div class="nav-item" data-page="rr" onclick="nav(this)">
+    <span class="nav-icon">🛠</span>
+    <div class="nav-label"><span class="nav-en">Repair Requests</span><span class="nav-vi">Yêu cầu sửa chữa</span></div>
+    <span class="nav-badge" id="rr-cnt">3</span>
+  </div>
+  <div class="nav-item" data-page="wo" onclick="nav(this)">
+    <span class="nav-icon">📋</span>
+    <div class="nav-label"><span class="nav-en">Work Orders</span><span class="nav-vi">Lệnh công việc</span></div>
+    <span class="nav-badge" id="wo-cnt">2</span>
+  </div>
+  <div class="nav-item" data-page="report" onclick="nav(this)">
+    <span class="nav-icon">📝</span>
+    <div class="nav-label"><span class="nav-en">Maintenance Report</span><span class="nav-vi">Báo cáo hoàn thành</span></div>
+  </div>
+
+  <div class="nav-section">Analytics · Phân tích</div>
+  <div class="nav-item" data-page="trending" onclick="nav(this)">
+    <span class="nav-icon">📈</span>
+    <div class="nav-label"><span class="nav-en">Error Trending</span><span class="nav-vi">Xu hướng lỗi</span></div>
+  </div>
+  <div class="nav-item" data-page="predictive" onclick="nav(this)">
+    <span class="nav-icon">🔮</span>
+    <div class="nav-label"><span class="nav-en">Predictive Maintenance</span><span class="nav-vi">Bảo trì dự đoán</span></div>
+  </div>
+
+  <div class="sidebar-footer">
+    <div class="user-card">
+      <div class="user-av" id="user-av">QT</div>
+      <div><div class="user-name" id="user-name">Quản lý Kỹ thuật</div><div class="user-role" id="user-role">manager</div></div>
+      <button class="logout-btn" onclick="doLogout()">Logout</button>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div id="main">
+  <div id="topbar">
+    <div class="tb-left">
+      <span class="tb-en" id="tb-en">Machine Status Overview</span>
+      <span class="tb-vi" id="tb-vi">Tổng quan trạng thái máy móc</span>
+    </div>
+    <div class="tb-right">
+      <span class="tb-pill live">📡 Live · Realtime</span>
+      <span class="tb-pill" id="clk"></span>
+      <span class="tb-pill us" id="us-tag">US-01</span>
+    </div>
+  </div>
+  <div id="content">
+
+    <!-- DASHBOARD (US-01) -->
+    <div class="page active" id="page-dashboard"></div>
+
+    <!-- OEE (US-02) -->
+    <div class="page" id="page-oee"></div>
+
+    <!-- ASSETS (US-03) -->
+    <div class="page" id="page-assets"></div>
+
+    <!-- INSPECTION (US-04) -->
+    <div class="page" id="page-inspection"></div>
+
+    <!-- REPAIR REQUESTS (US-05) -->
+    <div class="page" id="page-rr"></div>
+
+    <!-- WORK ORDERS (US-06) -->
+    <div class="page" id="page-wo"></div>
+
+    <!-- REPORT (US-07) -->
+    <div class="page" id="page-report"></div>
+
+    <!-- TRENDING (US-08a) -->
+    <div class="page" id="page-trending"></div>
+
+    <!-- PREDICTIVE (US-08b) -->
+    <div class="page" id="page-predictive"></div>
+
+  </div>
+</div>
+</div><!-- /app -->
+
+<!-- MODAL -->
+<div id="overlay" onclick="closeMod(event)">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="mh">
+      <div><div class="mh-en" id="mod-en"></div><div class="mh-vi" id="mod-vi"></div></div>
+      <span class="mx" onclick="closeMod()">×</span>
+    </div>
+    <div class="mb" id="mod-body"></div>
+    <div class="mf" id="mod-foot"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast-stack"></div>
+
+<script>
+// ═══════════════════════════════════════════════════════
+//  DATA
+// ═══════════════════════════════════════════════════════
+const USERS = {
+  qt_manager: { name:'Quản lý Kỹ thuật', role:'manager', av:'QT', pw:'Manager@2024!' },
+  tech_minh:  { name:'KTV Nguyễn Văn Minh', role:'technician', av:'KM', pw:'Tech@2024!' },
+  admin:      { name:'System Admin', role:'admin', av:'AD', pw:'Admin@2024!' },
+  operator1:  { name:'Operator Line A', role:'operator', av:'OP', pw:'Op@2024!' },
+};
+
+const MACHINES = [
+  {id:'VF-01',vi:'Máy ép VF-01',line:'Line A',oee:82,a:88,p:91,q:98,st:'good',err:''},
+  {id:'VF-02',vi:'Máy ép VF-02',line:'Line A',oee:61,a:70,p:85,q:90,st:'warn',err:'Temp 95°C > limit 90°C · Nhiệt độ vượt ngưỡng'},
+  {id:'IN-01',vi:'Máy bơm IN-01',line:'Line B',oee:79,a:84,p:92,q:97,st:'good',err:''},
+  {id:'IN-02',vi:'Máy bơm IN-02',line:'Line B',oee:0,a:0,p:0,q:0,st:'stop',err:'STOPPED – Motor failure · Motor bị hỏng'},
+  {id:'WD-01',vi:'Máy hàn WD-01',line:'Line C',oee:88,a:93,p:93,q:95,st:'good',err:''},
+  {id:'WD-02',vi:'Máy hàn WD-02',line:'Line C',oee:71,a:78,p:88,q:95,st:'warn',err:'Pressure 6.2 bar > limit 6.0 · Áp suất vượt ngưỡng'},
+  {id:'AS-01',vi:'Lắp ráp AS-01',line:'Line D',oee:0,a:0,p:0,q:0,st:'idle',err:''},
+  {id:'AS-02',vi:'Lắp ráp AS-02',line:'Line D',oee:91,a:95,p:94,q:98,st:'good',err:''},
+  {id:'QC-01',vi:'Kiểm tra QC-01',line:'QC',oee:85,a:90,p:92,q:97,st:'good',err:''},
+  {id:'QC-02',vi:'Kiểm tra QC-02',line:'QC',oee:68,a:75,p:88,q:90,st:'warn',err:'Vibration 4.2mm/s > 4.0 · Rung động vượt ngưỡng'},
+];
+
+const ASSETS = [
+  {code:'AST-001',mc:'VF-01',type:'Injection Molding Machine',vi:'Máy ép nhựa',loc:'Plant A – Line A',st:'Active',age:'3y 2m',li:'15/05/2025',ni:'15/06/2025',specs:'220V / 150kW / 500T clamping'},
+  {code:'AST-002',mc:'VF-02',type:'Injection Molding Machine',vi:'Máy ép nhựa',loc:'Plant A – Line A',st:'Warning',age:'4y 0m',li:'10/05/2025',ni:'10/06/2025',specs:'220V / 150kW / 500T clamping'},
+  {code:'AST-003',mc:'IN-01',type:'Industrial Pump',vi:'Máy bơm công nghiệp',loc:'Plant B – Line B',st:'Active',age:'2y 5m',li:'20/05/2025',ni:'20/06/2025',specs:'380V / 22kW / 500 L/min'},
+  {code:'AST-004',mc:'IN-02',type:'Industrial Pump',vi:'Máy bơm công nghiệp',loc:'Plant B – Line B',st:'Stopped',age:'5y 1m',li:'01/05/2025',ni:'01/06/2025',specs:'380V / 22kW / 500 L/min'},
+  {code:'AST-005',mc:'WD-01',type:'Auto Welder',vi:'Máy hàn tự động',loc:'Plant C – Line C',st:'Active',age:'1y 8m',li:'18/05/2025',ni:'18/06/2025',specs:'415V / 45kW / MIG'},
+  {code:'AST-006',mc:'WD-02',type:'Auto Welder',vi:'Máy hàn tự động',loc:'Plant C – Line C',st:'Warning',age:'3y 4m',li:'12/05/2025',ni:'12/06/2025',specs:'415V / 45kW / MIG'},
+];
+
+let RR = [
+  {id:'RR-20250516-001',mc:'VF-02',desc:'Temperature exceeds limit continuously for 2h',vi:'Nhiệt độ vượt ngưỡng liên tục 2h',pri:'High',st:'Pending',dt:'16/05/2025',by:'KTV Nguyen Van A'},
+  {id:'RR-20250515-002',mc:'IN-02',desc:'Motor will not start, burning smell detected',vi:'Motor không khởi động, có mùi khét',pri:'Critical',st:'Processing',dt:'15/05/2025',by:'KTV Tran Thi B'},
+  {id:'RR-20250514-003',mc:'WD-02',desc:'Pressure unstable, occasional spikes observed',vi:'Áp suất không ổn định, thỉnh thoảng vọt cao',pri:'Medium',st:'Pending',dt:'14/05/2025',by:'KTV Le Van C'},
+  {id:'RR-20250513-004',mc:'QC-02',desc:'Vibration sensor reading incorrect, needs calibration',vi:'Cảm biến rung động đọc sai, cần hiệu chỉnh',pri:'Low',st:'Done',dt:'13/05/2025',by:'KTV Pham Van D'},
+];
+
+let WO = [
+  {id:'WO-20250516-001',rr:'RR-20250516-001',mc:'VF-02',task:'Inspect cooling system & clean heat exchanger',vi:'Kiểm tra hệ thống làm mát, vệ sinh bộ trao đổi nhiệt',asn:'KTV Minh',dl:'18/05/2025',st:'In Progress',pri:'High'},
+  {id:'WO-20250515-002',rr:'RR-20250515-002',mc:'IN-02',task:'Replace pump motor, inspect electrical system',vi:'Thay motor bơm, kiểm tra hệ thống điện',asn:'KTV Hung',dl:'17/05/2025',st:'New',pri:'Critical'},
+  {id:'WO-20250510-003',rr:'RR-20250513-004',mc:'QC-02',task:'Recalibrate vibration sensor, update thresholds',vi:'Hiệu chỉnh cảm biến rung, cập nhật ngưỡng',asn:'KTV Nam',dl:'12/05/2025',st:'Done',pri:'Low'},
+];
+
+const INS = [
+  {id:'INS-001',mc:'WD-01',dt:'20/05/2025',by:'KTV Minh',res:'Passed',iss:0,note:'All items within standards · Đạt tiêu chuẩn'},
+  {id:'INS-002',mc:'VF-02',dt:'16/05/2025',by:'KTV Hung',res:'Failed',iss:2,note:'Oil leak & abnormal temperature · Rò rỉ dầu & nhiệt độ bất thường'},
+  {id:'INS-003',mc:'IN-01',dt:'15/05/2025',by:'KTV Nam',res:'Passed',iss:0,note:'No issues found · Không phát hiện vấn đề'},
+  {id:'INS-004',mc:'QC-01',dt:'14/05/2025',by:'KTV Minh',res:'Passed',iss:0,note:'Normal operation · Hoạt động bình thường'},
+];
+
+const ERRORS = [
+  {type:'Temperature Overrun',vi:'Nhiệt độ vượt ngưỡng',cnt:14,mc:['VF-01','VF-02'],last:'16/05/2025',sev:'high'},
+  {type:'Motor Sudden Stop',vi:'Motor dừng đột ngột',cnt:8,mc:['IN-02','AS-01'],last:'15/05/2025',sev:'high'},
+  {type:'Pressure Instability',vi:'Áp suất không ổn định',cnt:6,mc:['WD-02'],last:'14/05/2025',sev:'medium'},
+  {type:'Abnormal Vibration',vi:'Rung động bất thường',cnt:5,mc:['QC-02','WD-01'],last:'13/05/2025',sev:'medium'},
+  {type:'Hydraulic Oil Leak',vi:'Rò rỉ dầu thủy lực',cnt:3,mc:['VF-02','IN-01'],last:'10/05/2025',sev:'low'},
+];
+
+const PRED = [
+  {mc:'IN-01',risk:'High',type:'Motor Overload',vi:'Motor quá tải',conf:87,nf:'3–5 ngày',hist:5,act:'Replace bearings, lubricate · Thay bi motor, bôi trơn'},
+  {mc:'VF-01',risk:'Medium',type:'Cooling System',vi:'Hỏng hệ thống làm mát',conf:72,nf:'7–14 ngày',hist:3,act:'Clean heat exchanger · Vệ sinh bộ trao đổi nhiệt'},
+  {mc:'QC-01',risk:'Low',type:'Pressure Sensor Drift',vi:'Cảm biến áp suất lệch',conf:55,nf:'14–21 ngày',hist:2,act:'Recalibrate · Hiệu chỉnh lại'},
+];
+
+// ═══════════════════════════════════════════════════════
+//  AUTH
+// ═══════════════════════════════════════════════════════
+let currentUser = null;
+
+function doLogin() {
+  const un = document.getElementById('un').value.trim();
+  const pw = document.getElementById('pw').value;
+  const u = USERS[un];
+  if (!u || u.pw !== pw) {
+    const err = document.getElementById('login-err');
+    err.textContent = 'Invalid credentials · Tên đăng nhập hoặc mật khẩu không đúng';
+    err.style.display = 'block';
+    return;
+  }
+  currentUser = { username: un, ...u };
+  document.getElementById('login-page').style.display = 'none';
+  document.getElementById('app').style.display = 'block';
+  document.getElementById('user-av').textContent = u.av;
+  document.getElementById('user-name').textContent = u.name;
+  document.getElementById('user-role').textContent = u.role;
+  renderDash();
+  startClock();
+}
+
+document.getElementById('pw').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+
+function doLogout() {
+  currentUser = null;
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('login-page').style.display = 'flex';
+}
+
+// ═══════════════════════════════════════════════════════
+//  UTILS
+// ═══════════════════════════════════════════════════════
+function startClock() {
+  const tick = () => document.getElementById('clk').textContent = new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  tick(); setInterval(tick, 1000);
+}
+
+function toast(en, vi, type='info') {
+  const ic = {info:'ℹ️',success:'✅',warn:'⚠️',error:'🔴'}[type]||'ℹ️';
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.innerHTML = `<span style="font-size:14px">${ic}</span><div><div class="toast-en">${en}</div><div class="toast-vi">${vi}</div></div>`;
+  document.getElementById('toast-stack').appendChild(el);
+  setTimeout(() => { el.style.cssText += 'opacity:0;transform:translateX(110%);transition:all .3s'; }, 2800);
+  setTimeout(() => el.remove(), 3200);
+}
+
+function bdg(st, label) {
+  const map = {
+    good:'bdg-g',active:'bdg-g',passed:'bdg-g',done:'bdg-g',confirmed:'bdg-g',resolved:'bdg-g',
+    warning:'bdg-a',warn:'bdg-a',pending:'bdg-a',medium:'bdg-a','in progress':'bdg-b','in_progress':'bdg-b',
+    new:'bdg-p',processing:'bdg-b',high:'bdg-a',critical:'bdg-r',stop:'bdg-r',
+    stopped:'bdg-r',failed:'bdg-r',overdue:'bdg-r',low:'bdg-gr',idle:'bdg-gr',inactive:'bdg-gr',
+  };
+  const cls = map[(st||'').toLowerCase()] || 'bdg-gr';
+  return `<span class="bdg ${cls}">${label||st}</span>`;
+}
+
+function progBar(pct, color) {
+  return `<div class="prog"><div class="prog-bar" style="width:${pct}%;background:${color}"></div></div>`;
+}
+
+const PAGE_META = {
+  dashboard: ['Machine Status Overview','Tổng quan trạng thái máy móc','US-01'],
+  oee:       ['OEE Dashboard','Phân tích hiệu suất OEE','US-02'],
+  assets:    ['Asset Registry','Danh mục tài sản máy móc','US-03a/b'],
+  inspection:['Periodic Inspection','Kiểm tra bảo trì định kỳ','US-04'],
+  rr:        ['Repair Requests','Yêu cầu sửa chữa','US-05'],
+  wo:        ['Work Orders','Lệnh công việc bảo trì','US-06'],
+  report:    ['Maintenance Report','Báo cáo hoàn thành công việc','US-07'],
+  trending:  ['Error Trending Analysis','Phân tích xu hướng lỗi','US-08a'],
+  predictive:['Predictive Maintenance','Bảo trì dự đoán','US-08b'],
+};
+
+function nav(el, pg) {
+  pg = pg || el.dataset.page;
+  document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+  (el || document.querySelector(`[data-page="${pg}"]`))?.classList.add('active');
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-'+pg)?.classList.add('active');
+  const [en,vi,us] = PAGE_META[pg] || ['—','—','—'];
+  document.getElementById('tb-en').textContent = en;
+  document.getElementById('tb-vi').textContent = vi;
+  document.getElementById('us-tag').textContent = us;
+  ({ dashboard:renderDash,oee:renderOEE,assets:renderAssets,inspection:renderInspection,
+     rr:renderRR,wo:renderWO,report:renderReport,trending:renderTrending,predictive:renderPred }[pg]||renderDash)();
+}
+
+function openMod() { document.getElementById('overlay').classList.add('show'); }
+function closeMod(e) { if (!e || e.target === document.getElementById('overlay')) document.getElementById('overlay').classList.remove('show'); }
+
+// ═══════════════════════════════════════════════════════
+//  DASHBOARD (US-01)
+// ═══════════════════════════════════════════════════════
+function renderDash() {
+  const cnt = {good:0,warn:0,stop:0,idle:0};
+  MACHINES.forEach(m => cnt[m.st]++);
+  const alerts = MACHINES.filter(m => m.st==='warn'||m.st==='stop');
+
+  document.getElementById('page-dashboard').innerHTML = `
+    <div class="sg4">
+      <div class="sc"><div class="sc-label">🟢 Running Normal</div><div class="sc-vi">Hoạt động tốt</div><div class="sc-val c-green">${cnt.good}</div><div class="sc-sub">machines · máy</div></div>
+      <div class="sc"><div class="sc-label">🟡 Over Threshold</div><div class="sc-vi">Vượt ngưỡng – Click để xem OEE</div><div class="sc-val c-amber">${cnt.warn}</div><div class="sc-sub">machines · máy</div></div>
+      <div class="sc"><div class="sc-label">🔴 Stopped</div><div class="sc-vi">Ngừng hoạt động</div><div class="sc-val c-red">${cnt.stop}</div><div class="sc-sub">machines · máy</div></div>
+      <div class="sc"><div class="sc-label">⚫ Inactive</div><div class="sc-vi">Không hoạt động</div><div class="sc-val c-gray">${cnt.idle}</div><div class="sc-sub">machines · máy</div></div>
+    </div>
+    <div class="card">
+      <div class="card-hd"><span><span class="card-hd-en">🏭 All Machines</span><span class="card-hd-vi">· Toàn bộ máy móc PAPVN</span></span>${bdg('new','US-01 · Machine Status')}</div>
+      <div class="mgrid">
+        ${MACHINES.map(m => {
+          const cls = {good:'good',warn:'warn',stop:'stop',idle:'idle'}[m.st];
+          const dotCls = {good:'dot-g',warn:'dot-a',stop:'dot-r',idle:'dot-i'}[m.st];
+          const stLabel = {good:'Good · Tốt',warn:'⚠ Alert · Cảnh báo',stop:'🔴 Stopped · Dừng',idle:'Inactive · Không HĐ'}[m.st];
+          return `<div class="mc ${cls}" onclick="clickMC('${m.id}')">
+            ${m.st==='warn'?`<span class="mc-tip">${m.err.split('·')[0].trim()}</span>`:''}
+            <div class="mc-dot ${dotCls}"></div>
+            <div class="mc-id">${m.id}</div>
+            <div class="mc-oee">${m.st==='idle'||m.st==='stop'?'—':m.oee+'%'}</div>
+            <div class="mc-st">${stLabel}</div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>
+    ${alerts.length?`<div class="card">
+      <div class="card-hd">⚠️ Active Alerts<span class="card-hd-vi">· Cảnh báo đang hoạt động</span></div>
+      ${alerts.map(m=>`<div class="dr" style="cursor:pointer" onclick="clickMC('${m.id}')">
+        <span><b>${m.id}</b> · ${m.vi}</span>${bdg(m.st,m.err.split('·')[0].trim())}</div>`).join('')}
+    </div>`:''}`;
+}
+
+function clickMC(id) {
+  const m = MACHINES.find(x=>x.id===id);
+  if (m.st==='warn') {
+    toast('Opening OEE Dashboard: '+id,'Đang mở OEE Dashboard: '+id,'info');
+    nav(null,'oee');
+  } else if (m.st==='stop') {
+    toast(id+': Motor failure – Immediate action!',id+': Motor hỏng – Cần xử lý ngay!','error');
+  } else if (m.st==='idle') {
+    toast(id+' is inactive','Máy '+id+' không hoạt động','warn');
+  } else {
+    toast(id+' running normal – OEE '+m.oee+'%','Máy '+id+' hoạt động tốt – OEE '+m.oee+'%','success');
+  }
+}
+
+// ═══════════════════════════════════════════════════════
+//  OEE (US-02)
+// ═══════════════════════════════════════════════════════
+function renderOEE() {
+  const warn = MACHINES.filter(m=>m.st==='warn');
+  const m = warn[0] || MACHINES[0];
+  const dt = [
+    {cat:'Machine Issue · Máy móc',min:90,pct:60,c:'#ef5350'},
+    {cat:'Human Operation · Con người',min:30,pct:20,c:'#ff7043'},
+    {cat:'Material Issue · Vật liệu',min:22,pct:15,c:'#42a5f5'},
+    {cat:'Other · Khác',min:8,pct:5,c:'#90a4ae'},
+  ];
+  const shifts = [{s:'Shift 1 · Ca 1 (06–14)',v:m.oee-4},{s:'Shift 2 · Ca 2 (14–22)',v:m.oee},{s:'Shift 3 · Ca 3 (22–06)',v:m.oee+2}];
+
+  document.getElementById('page-oee').innerHTML = `
+    <div class="bc"><a onclick="nav(null,'dashboard')">Dashboard</a> › OEE: ${warn.map(x=>x.id).join(', ')||m.id}</div>
+    <div class="info-bar info-w">⚠️ <div><b>[${m.id}]</b> ${m.err} <span style="color:var(--gray400);font-size:10px">| Click machine on dashboard to drill down</span></div></div>
+    <div class="sg4">
+      <div class="sc"><div class="sc-label">OEE Total</div><div class="sc-vi">OEE = A × P × Q</div><div class="sc-val ${m.oee>=80?'c-green':m.oee>=60?'c-amber':'c-red'}">${m.oee}%</div><div class="sc-sub">Target ≥ 80%</div></div>
+      <div class="sc"><div class="sc-label">Availability (A)</div><div class="sc-vi">Tỷ lệ sẵn sàng</div><div class="sc-val c-blue">${m.a}%</div><div class="sc-sub">Target ≥ 90%</div></div>
+      <div class="sc"><div class="sc-label">Performance (P)</div><div class="sc-vi">Hiệu suất vận hành</div><div class="sc-val c-blue">${m.p}%</div><div class="sc-sub">Target ≥ 95%</div></div>
+      <div class="sc"><div class="sc-label">Quality (Q)</div><div class="sc-vi">Tỷ lệ sản phẩm tốt</div><div class="sc-val c-blue">${m.q}%</div><div class="sc-sub">Target ≥ 99%</div></div>
+    </div>
+    <div class="sg2">
+      <div class="card">
+        <div class="card-hd">OEE by Shift · Theo ca làm việc</div>
+        ${shifts.map(s=>{const v=Math.max(0,Math.round(s.v));const c=v>=80?'#43a047':v>=60?'#ff7043':'#ef5350';return `
+          <div style="margin-bottom:10px">
+            <div style="display:flex;justify-content:space-between;margin-bottom:3px;font-size:11px">
+              <span>${s.s}</span><b style="color:${c}">${v}%</b>
+            </div>${progBar(v,c)}
+          </div>`;}).join('')}
+        <div style="margin-top:12px"><div class="card-hd" style="margin-bottom:8px">All Machines OEE · Tất cả máy</div>
+          ${MACHINES.filter(m=>m.st!=='idle').map(m=>m.st==='stop'?'':
+            `<div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;font-size:10px">
+              <span style="width:44px;font-weight:600;color:var(--blue2);font-family:var(--mono)">${m.id}</span>
+              <div style="flex:1">${progBar(m.oee,m.oee>=80?'#43a047':m.oee>=60?'#ff7043':'#ef5350')}</div>
+              <b style="width:32px;text-align:right">${m.oee}%</b>
+            </div>`).join('')}
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-hd">Downtime Breakdown · Phân tích Downtime</div>
+        ${dt.map(d=>`<div style="margin-bottom:10px">
+          <div style="display:flex;justify-content:space-between;margin-bottom:3px;font-size:10px">
+            <span style="display:flex;align-items:center;gap:5px"><span style="width:8px;height:8px;border-radius:50%;background:${d.c};display:inline-block"></span>${d.cat}</span>
+            <b>${d.min}min (${d.pct}%)</b>
+          </div>${progBar(d.pct,d.c)}
+        </div>`).join('')}
+        <div style="margin-top:12px">
+          <button class="btn btn-primary btn-sm" onclick="nav(null,'rr')">🛠 Create Repair Request</button>
+          <button class="btn btn-secondary btn-sm" style="margin-left:6px" onclick="nav(null,'dashboard')">← Back</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+// ═══════════════════════════════════════════════════════
+//  ASSETS (US-03)
+// ═══════════════════════════════════════════════════════
+function renderAssets() {
+  document.getElementById('page-assets').innerHTML = `
+    <div class="sec-hd">
+      <div><div class="sec-title-en">Asset Registry</div><div class="sec-title-vi">Danh mục tài sản · US-03a / US-03b</div></div>
+      <button class="btn btn-primary" onclick="showAddAsset()">+ Add Asset · Thêm tài sản</button>
+    </div>
+    <div class="tbl-wrap">
+      <table class="tbl"><thead><tr>
+        <th>Asset ID<span class="th-vi">Mã tài sản</span></th>
+        <th>Machine<span class="th-vi">Tên máy</span></th>
+        <th>Type<span class="th-vi">Loại</span></th>
+        <th>Location<span class="th-vi">Vị trí</span></th>
+        <th>Status<span class="th-vi">Trạng thái</span></th>
+        <th>Next Inspection<span class="th-vi">KT tiếp theo</span></th>
+        <th>Actions</th>
+      </tr></thead><tbody>
+      ${ASSETS.map(a=>`<tr onclick="showAssetDetail('${a.code}')" style="cursor:pointer">
+        <td><span class="mono">${a.code}</span></td>
+        <td>${a.mc} <span style="color:var(--gray400);font-size:10px">· ${a.vi}</span></td>
+        <td style="font-size:10px">${a.type}</td>
+        <td style="font-size:10px">${a.loc}</td>
+        <td>${bdg(a.st.toLowerCase(),a.st)}</td>
+        <td style="font-size:10px;color:${a.st==='Warning'?'var(--amber3)':'var(--gray700)'};font-weight:${a.st==='Warning'?700:400}">${a.ni}</td>
+        <td><button class="btn btn-secondary btn-sm" onclick="event.stopPropagation();showEditAsset('${a.code}')">✏️ Edit</button></td>
+      </tr>`).join('')}
+      </tbody></table>
+    </div>`;
+}
+
+function showAssetDetail(code) {
+  const a = ASSETS.find(x=>x.code===code);
+  const ins = INS.filter(i=>i.mc===a.mc);
+  document.getElementById('mod-en').textContent = 'Asset Profile – '+a.code;
+  document.getElementById('mod-vi').textContent = 'Hồ sơ tài sản: '+a.mc+' · '+a.vi;
+  document.getElementById('mod-body').innerHTML = `
+    <div class="info-bar info-s" style="margin-bottom:10px">✅ US-03a · View Asset Profile · Xem hồ sơ tài sản</div>
+    ${[['Asset Code','Mã tài sản',`<span class="mono">${a.code}</span>`],
+       ['Machine','Tên máy',a.mc+' · '+a.vi],['Type','Loại',a.type],
+       ['Location','Vị trí',a.loc],['Status','Trạng thái',bdg(a.st.toLowerCase(),a.st)],
+       ['Age','Tuổi thọ',a.age],['Last Inspection','Kiểm tra gần nhất',a.li],
+       ['Next Inspection','Kiểm tra tiếp',`<b style="color:var(--amber3)">${a.ni}</b>`],
+       ['Specs','Thông số',a.specs],
+    ].map(([l,lv,v])=>`<div class="dr"><span class="dr-lbl">${l} · ${lv}</span><span>${v}</span></div>`).join('')}
+    <div style="margin-top:14px;font-size:11px;font-weight:700;color:var(--gray700)">Inspection History · Lịch sử kiểm tra</div>
+    ${ins.length?ins.map(i=>`<div class="tl" style="margin-top:8px">
+      <div class="tl-dot" style="background:${i.res==='Passed'?'#43a047':'#ef5350'}"></div>
+      <div><div class="tl-en">${i.dt} – ${bdg(i.res.toLowerCase(),i.res)} ${i.iss?`<span class="bdg bdg-a">${i.iss} issues</span>`:''}</div>
+      <div class="tl-vi">${i.note}</div></div>
+    </div>`).join(''):'<div style="color:var(--gray400);font-size:11px;margin-top:8px">No inspection history · Chưa có lịch sử</div>'}`;
+  document.getElementById('mod-foot').innerHTML = `
+    <button class="btn btn-secondary" onclick="closeMod()">Close</button>
+    <button class="btn btn-primary" onclick="closeMod();showEditAsset('${code}')">✏️ Edit · Chỉnh sửa</button>`;
+  openMod();
+}
+
+function showAddAsset() {
+  document.getElementById('mod-en').textContent = 'Add New Asset';
+  document.getElementById('mod-vi').textContent = 'Thêm tài sản mới · US-03b';
+  document.getElementById('mod-body').innerHTML = `
+    <div class="info-bar info-i" style="margin-bottom:10px">ℹ️ US-03b – Create new asset record · Tạo hồ sơ tài sản mới</div>
+    <div class="fr2">
+      <div class="fg"><label class="fl">Asset Code * <span class="fl-vi">Mã tài sản (unique)</span></label><input class="fi" id="f-code" placeholder="e.g. AST-007"/></div>
+      <div class="fg"><label class="fl">Machine Name * <span class="fl-vi">Tên máy</span></label><input class="fi" id="f-name" placeholder="e.g. Pump IN-03"/></div>
+    </div>
+    <div class="fg"><label class="fl">Type · Loại thiết bị</label>
+      <select class="fi"><option>Injection Molding Machine</option><option>Industrial Pump</option><option>Auto Welder</option><option>QC Equipment</option><option>Assembly Machine</option></select></div>
+    <div class="fg"><label class="fl">Location * · Vị trí lắp đặt</label><input class="fi" placeholder="Plant A – Line A"/></div>
+    <div class="fg"><label class="fl">Commissioned Date · Ngày đưa vào HĐ</label><input class="fi" type="date"/></div>`;
+  document.getElementById('mod-foot').innerHTML = `
+    <button class="btn btn-secondary" onclick="closeMod()">Cancel</button>
+    <button class="btn btn-primary" onclick="saveAsset()">💾 Save Asset · Lưu tài sản</button>`;
+  openMod();
+}
+
+function showEditAsset(code) {
+  const a = ASSETS.find(x=>x.code===code);
+  document.getElementById('mod-en').textContent = 'Edit Asset – '+a.code;
+  document.getElementById('mod-vi').textContent = 'Chỉnh sửa tài sản · US-03b';
+  document.getElementById('mod-body').innerHTML = `
+    <div class="info-bar info-i" style="margin-bottom:10px">ℹ️ US-03b – Edit asset information · Cập nhật thông tin tài sản</div>
+    <div class="fr2">
+      <div class="fg"><label class="fl">Asset Code</label><input class="fi" value="${a.code}" disabled style="background:var(--gray50)"/></div>
+      <div class="fg"><label class="fl">Machine Name · Tên máy</label><input class="fi" value="${a.mc}"/></div>
+    </div>
+    <div class="fg"><label class="fl">Location · Vị trí</label><input class="fi" value="${a.loc}"/></div>
+    <div class="fg"><label class="fl">Status · Trạng thái</label>
+      <select class="fi">
+        <option ${a.st==='Active'?'selected':''}>Active</option>
+        <option ${a.st==='Warning'?'selected':''}>Warning</option>
+        <option ${a.st==='Stopped'?'selected':''}>Stopped</option>
+      </select></div>`;
+  document.getElementById('mod-foot').innerHTML = `
+    <button class="btn btn-secondary" onclick="closeMod()">Cancel</button>
+    <button class="btn btn-primary" onclick="toast('Asset updated successfully','Tài sản đã được cập nhật','success');closeMod()">💾 Save Changes</button>`;
+  openMod();
+}
+
+function saveAsset() {
+  const code = document.getElementById('f-code')?.value;
+  const name = document.getElementById('f-name')?.value;
+  if (!code||!name) { toast('Please fill required fields','Vui lòng điền đủ thông tin bắt buộc','warn'); return; }
+  toast('Asset created successfully','Tài sản mới đã được thêm vào hệ thống','success');
+  closeMod();
+}
+
+// ═══════════════════════════════════════════════════════
+//  INSPECTION (US-04)
+// ═══════════════════════════════════════════════════════
+function renderInspection() {
+  document.getElementById('page-inspection').innerHTML = `
+    <div class="sec-hd">
+      <div><div class="sec-title-en">Periodic Inspection</div><div class="sec-title-vi">Kiểm tra bảo trì định kỳ · US-04</div></div>
+      <button class="btn btn-primary" onclick="showNewInspection()">+ New Inspection · Tạo phiếu</button>
+    </div>
+    <div class="tbl-wrap"><table class="tbl"><thead><tr>
+      <th>ID</th><th>Machine<span class="th-vi">Máy</span></th><th>Date<span class="th-vi">Ngày</span></th>
+      <th>Technician<span class="th-vi">KTV</span></th><th>Result<span class="th-vi">Kết quả</span></th>
+      <th>Issues<span class="th-vi">Vấn đề</span></th><th>Note<span class="th-vi">Ghi chú</span></th><th>Action</th>
+    </tr></thead><tbody>
+      ${INS.map(i=>`<tr>
+        <td><span class="mono">${i.id}</span></td>
+        <td>${i.mc}</td><td style="font-size:10px">${i.dt}</td><td style="font-size:10px">${i.by}</td>
+        <td>${bdg(i.res.toLowerCase(),i.res)}</td>
+        <td>${i.iss?bdg('warn',i.iss+' issues'):'<span style="color:var(--gray300)">—</span>'}</td>
+        <td style="font-size:10px;color:var(--gray500);max-width:140px">${i.note.split('·')[0]}</td>
+        <td>${i.res==='Failed'?`<button class="btn btn-danger btn-sm" onclick="goCreateRR('${i.mc}')">🛠 Create RR</button>`:'<span style="color:var(--gray300)">—</span>'}</td>
+      </tr>`).join('')}
+    </tbody></table></div>`;
+}
+
+const CHECKS = ['Operating temperature · Nhiệt độ','Pressure · Áp suất','Vibration · Rung động','Noise · Độ ồn','Oil leak · Rò rỉ dầu','Electrical · Điện','Drive mechanism · Truyền động'];
+
+function showNewInspection() {
+  document.getElementById('mod-en').textContent = 'Periodic Inspection Form';
+  document.getElementById('mod-vi').textContent = 'Phiếu kiểm tra định kỳ · US-04';
+  document.getElementById('mod-body').innerHTML = `
+    <div class="info-bar info-i" style="margin-bottom:10px">ℹ️ US-04 – Record inspection results · Ghi nhận kết quả kiểm tra</div>
+    <div class="fr2">
+      <div class="fg"><label class="fl">Machine * · Máy kiểm tra</label>
+        <select class="fi">${MACHINES.map(m=>`<option>${m.id} · ${m.vi}</option>`).join('')}</select></div>
+      <div class="fg"><label class="fl">Date · Ngày</label><input class="fi" type="date" value="${new Date().toISOString().split('T')[0]}"/></div>
+    </div>
+    <div class="fg"><label class="fl" style="margin-bottom:6px">Checklist</label>
+      ${CHECKS.map(c=>`<div class="chk-row">
+        <select class="chk-sel"><option value="pass">✅ Pass</option><option value="warn">⚠️ Warning</option><option value="fail">❌ Fail</option></select>
+        <span>${c}</span>
+      </div>`).join('')}</div>
+    <div class="fg"><label class="fl">Notes · Ghi chú</label><textarea class="fi" rows="2" placeholder="Additional observations..."></textarea></div>`;
+  document.getElementById('mod-foot').innerHTML = `
+    <button class="btn btn-secondary" onclick="closeMod()">Cancel</button>
+    <button class="btn btn-success" onclick="toast('Inspection saved','Kết quả kiểm tra đã lưu','success');closeMod()">✅ Complete Inspection</button>`;
+  openMod();
+}
+
+function goCreateRR(mc) {
+  toast('Creating Repair Request for '+mc,'Tạo Repair Request cho '+mc,'info');
+  nav(null,'rr');
+  setTimeout(() => showNewRR(mc), 300);
+}
+
+// ═══════════════════════════════════════════════════════
+//  REPAIR REQUESTS (US-05)
+// ═══════════════════════════════════════════════════════
+function renderRR() {
+  document.getElementById('page-rr').innerHTML = `
+    <div class="sec-hd">
+      <div><div class="sec-title-en">Repair Requests</div><div class="sec-title-vi">Yêu cầu sửa chữa · US-05</div></div>
+      <button class="btn btn-primary" onclick="showNewRR()">+ New Request</button>
+    </div>
+    <div class="tbl-wrap"><table class="tbl"><thead><tr>
+      <th>RR ID</th><th>Machine<span class="th-vi">Máy</span></th><th>Description<span class="th-vi">Mô tả</span></th>
+      <th>Priority</th><th>Status<span class="th-vi">Trạng thái</span></th><th>Date</th><th>By</th><th>Action</th>
+    </tr></thead><tbody>
+      ${RR.map(r=>`<tr>
+        <td><span class="mono">${r.id}</span></td>
+        <td>${r.mc}</td>
+        <td style="font-size:10px;max-width:160px">${r.desc.substring(0,55)}${r.desc.length>55?'...':''}</td>
+        <td>${bdg(r.pri.toLowerCase(),r.pri)}</td>
+        <td>${bdg(r.st.toLowerCase(),r.st)}</td>
+        <td style="font-size:10px">${r.dt}</td>
+        <td style="font-size:10px">${r.by}</td>
+        <td>${r.st!=='Done'?`<button class="btn btn-primary btn-sm" onclick="goCreateWO('${r.id}')">📋 Create WO</button>`:`${bdg('done','Closed')}`}</td>
+      </tr>`).join('')}
+    </tbody></table></div>`;
+}
+
+function showNewRR(mc='') {
+  document.getElementById('mod-en').textContent = 'New Repair Request';
+  document.getElementById('mod-vi').textContent = 'Tạo yêu cầu sửa chữa · US-05';
+  document.getElementById('mod-body').innerHTML = `
+    <div class="info-bar info-i" style="margin-bottom:10px">ℹ️ US-05 – Submit repair request · Gửi yêu cầu sửa chữa</div>
+    <div class="fg"><label class="fl">Machine * · Máy bị lỗi</label>
+      <select class="fi" id="rr-mc">${MACHINES.map(m=>`<option value="${m.id}" ${m.id===mc?'selected':''}>${m.id} · ${m.vi}</option>`).join('')}</select></div>
+    <div class="fg"><label class="fl">Problem Description * (English)</label>
+      <textarea class="fi" rows="3" id="rr-desc" placeholder="Describe the issue in detail...">${mc?'Issue found during inspection of machine '+mc:''}</textarea></div>
+    <div class="fg"><label class="fl">Mô tả vấn đề (Tiếng Việt)</label>
+      <textarea class="fi" rows="2" placeholder="Mô tả chi tiết lỗi đang gặp..."></textarea></div>
+    <div class="fg"><label class="fl">Priority * · Mức ưu tiên</label>
+      <select class="fi"><option value="low">Low</option><option value="medium">Medium</option><option value="high" selected>High</option><option value="critical">Critical</option></select></div>
+    <div class="fg"><label class="fl">Photo Evidence · Hình ảnh <span class="fl-vi">JPG/PNG, max 5MB, max 3 files</span></label>
+      <div style="border:1.5px dashed var(--gray300);border-radius:7px;padding:14px;text-align:center;color:var(--gray400);font-size:11px;cursor:pointer" onclick="toast('Photo upload','Chức năng upload ảnh – cần backend thật','info')">
+        📎 Click to attach photos · Click để đính kèm ảnh
+      </div></div>`;
+  document.getElementById('mod-foot').innerHTML = `
+    <button class="btn btn-secondary" onclick="closeMod()">Cancel</button>
+    <button class="btn btn-primary" onclick="submitRR()">📤 Submit Request · Gửi yêu cầu</button>`;
+  openMod();
+}
+
+function submitRR() {
+  const desc = document.getElementById('rr-desc')?.value;
+  if (!desc) { toast('Description required','Vui lòng mô tả chi tiết vấn đề','warn'); return; }
+  const mc = document.getElementById('rr-mc')?.value;
+  const now = new Date();
+  const dt = `${String(now.getDate()).padStart(2,'0')}/${String(now.getMonth()+1).padStart(2,'0')}/${now.getFullYear()}`;
+  const newId = `RR-${now.getFullYear()}${String(now.getMonth()+1).padStart(2,'0')}${String(now.getDate()).padStart(2,'0')}-${String(RR.length+1).padStart(3,'0')}`;
+  RR.unshift({id:newId,mc,desc,vi:'',pri:'High',st:'Pending',dt,by:currentUser.name});
+  document.getElementById('rr-cnt').textContent = RR.filter(r=>r.st!=='Done').length;
+  toast('Repair Request submitted!','Repair Request đã gửi thành công!','success');
+  closeMod(); renderRR();
+}
+
+function goCreateWO(rrId) {
+  toast('Creating Work Order from '+rrId,'Tạo Work Order từ '+rrId,'info');
+  nav(null,'wo');
+  setTimeout(() => showNewWO(rrId), 300);
+}
+
+// ═══════════════════════════════════════════════════════
+//  WORK ORDERS (US-06)
+// ═══════════════════════════════════════════════════════
+function renderWO() {
+  document.getElementById('page-wo').innerHTML = `
+    <div class="sec-hd">
+      <div><div class="sec-title-en">Work Orders</div><div class="sec-title-vi">Lệnh công việc bảo trì · US-06</div></div>
+      <button class="btn btn-primary" onclick="showNewWO()">+ Create WO</button>
+    </div>
+    <div class="tbl-wrap"><table class="tbl"><thead><tr>
+      <th>WO ID</th><th>Ref RR</th><th>Machine</th><th>Task<span class="th-vi">Công việc</span></th>
+      <th>Assignee<span class="th-vi">Phụ trách</span></th><th>Deadline</th><th>Priority</th><th>Status</th><th>Action</th>
+    </tr></thead><tbody>
+      ${WO.map(w=>`<tr>
+        <td><span class="mono">${w.id}</span></td>
+        <td style="font-size:9px;color:var(--gray400)">${w.rr||'—'}</td>
+        <td>${w.mc}</td>
+        <td style="font-size:10px;max-width:130px">${w.task.substring(0,50)}${w.task.length>50?'...':''}</td>
+        <td style="font-size:10px">${w.asn}</td>
+        <td style="font-size:10px;color:${w.st!=='Done'?'var(--red3)':'var(--gray500)'};font-weight:${w.st!=='Done'?600:400}">${w.dl}</td>
+        <td>${bdg(w.pri.toLowerCase(),w.pri)}</td>
+        <td>${bdg(w.st.toLowerCase().replace(' ','_'),w.st)}</td>
+        <td>${w.st!=='Done'?`<button class="btn btn-success btn-sm" onclick="goSubmitReport('${w.id}')">📝 Report</button>`:`${bdg('done','Closed')}`}</td>
+      </tr>`).join('')}
+    </tbody></table></div>`;
+}
+
+function showNewWO(rrId='') {
+  document.getElementById('mod-en').textContent = 'Create Work Order';
+  document.getElementById('mod-vi').textContent = 'Tạo lệnh công việc · US-06';
+  document.getElementById('mod-body').innerHTML = `
+    <div class="info-bar info-i" style="margin-bottom:10px">ℹ️ US-06 – Assign technician & set deadline · Phân công KTV & deadline</div>
+    <div class="fr2">
+      <div class="fg"><label class="fl">Ref RR · Mã Repair Request</label><input class="fi" value="${rrId}" placeholder="RR-XXXXXXXX-XXX"/></div>
+      <div class="fg"><label class="fl">Machine * · Máy cần sửa</label>
+        <select class="fi">${MACHINES.map(m=>`<option>${m.id}</option>`).join('')}</select></div>
+    </div>
+    <div class="fg"><label class="fl">Task Description * (English)</label>
+      <textarea class="fi" rows="2" placeholder="List all tasks to be performed..."></textarea></div>
+    <div class="fg"><label class="fl">Mô tả công việc (Tiếng Việt)</label>
+      <textarea class="fi" rows="2" placeholder="Liệt kê các bước công việc cần thực hiện..."></textarea></div>
+    <div class="fr2">
+      <div class="fg"><label class="fl">Assign To * · Kỹ thuật viên</label>
+        <select class="fi"><option>KTV Minh</option><option>KTV Hung</option><option>KTV Nam</option><option>KTV Phong</option></select></div>
+      <div class="fg"><label class="fl">Deadline *</label><input class="fi" type="date"/></div>
+    </div>
+    <div class="fg"><label class="fl">Priority · Ưu tiên</label>
+      <select class="fi"><option>Low</option><option>Medium</option><option>High</option><option>Critical</option></select></div>`;
+  document.getElementById('mod-foot').innerHTML = `
+    <button class="btn btn-secondary" onclick="closeMod()">Cancel</button>
+    <button class="btn btn-primary" onclick="saveWO()">📋 Create Work Order</button>`;
+  openMod();
+}
+
+function saveWO() {
+  const now = new Date();
+  const newId = `WO-${now.getFullYear()}${String(now.getMonth()+1).padStart(2,'0')}${String(now.getDate()).padStart(2,'0')}-${String(WO.length+1).padStart(3,'0')}`;
+  WO.unshift({id:newId,rr:'',mc:'VF-02',task:'New maintenance task',vi:'',asn:'KTV Minh',dl:'30/05/2025',st:'New',pri:'High'});
+  document.getElementById('wo-cnt').textContent = WO.filter(w=>w.st!=='Done').length;
+  toast('Work Order created & assigned!','WO đã tạo và gửi cho KTV!','success');
+  closeMod(); renderWO();
+}
+
+function goSubmitReport(woId) {
+  toast('Opening report for '+woId,'Mở báo cáo cho '+woId,'info');
+  nav(null,'report');
+}
+
+// ═══════════════════════════════════════════════════════
+//  REPORT (US-07)
+// ═══════════════════════════════════════════════════════
+function renderReport() {
+  document.getElementById('page-report').innerHTML = `
+    <div class="sec-hd"><div><div class="sec-title-en">Maintenance Report</div><div class="sec-title-vi">Báo cáo hoàn thành công việc · US-07</div></div></div>
+    <div class="card">
+      <div class="card-hd">📝 Report Form · Form báo cáo <span style="margin-left:auto">${bdg('new','US-07')}</span></div>
+      <div class="fr2">
+        <div class="fg"><label class="fl">Work Order Ref * · Mã WO</label>
+          <select class="fi">${WO.map(w=>`<option>${w.id} · ${w.mc}</option>`).join('')}</select></div>
+        <div class="fg"><label class="fl">Completion Date · Ngày HT</label><input class="fi" type="date" value="${new Date().toISOString().split('T')[0]}"/></div>
+      </div>
+      <div class="fg"><label class="fl">Actual Fault Found * · Lỗi thực tế phát hiện</label>
+        <textarea class="fi" rows="3" placeholder="Describe the actual fault found and corrective action taken..."></textarea></div>
+      <div class="fg"><label class="fl">Materials Replaced · Vật tư thay thế</label>
+        <input class="fi" placeholder="e.g. Motor bearing 6205 (×2), Shell Tellus 46 oil (1L)"/></div>
+      <div class="fr2">
+        <div class="fg"><label class="fl">Before Photo · Ảnh trước SC</label>
+          <div style="border:1.5px dashed var(--gray300);border-radius:7px;padding:12px;text-align:center;color:var(--gray400);font-size:11px;cursor:pointer" onclick="toast('Upload feature','Cần backend thật để upload ảnh','info')">📷 Before photo</div></div>
+        <div class="fg"><label class="fl">After Photo * · Ảnh sau SC (bắt buộc)</label>
+          <div style="border:1.5px dashed #bbf7d0;border-radius:7px;padding:12px;text-align:center;color:#166534;font-size:11px;cursor:pointer" onclick="toast('Upload feature','Cần backend thật để upload ảnh','info')">📷 After photo (required)</div></div>
+      </div>
+      <div class="fg"><label class="fl">Final Status · Kết quả xác nhận</label>
+        <select class="fi">
+          <option value="resolved">✅ Machine running normally · Máy hoạt động bình thường</option>
+          <option value="monitoring">⚠️ Needs monitoring · Cần theo dõi thêm</option>
+          <option value="needs_further_work">❌ Further repair needed · Cần sửa thêm</option>
+        </select></div>
+      <div style="display:flex;gap:8px;margin-top:6px">
+        <button class="btn btn-primary" onclick="submitReport()">📤 Submit Report · Gửi báo cáo</button>
+        <button class="btn btn-secondary" onclick="nav(null,'wo')">← Back to WO</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-hd">📋 Completed Reports · Lịch sử báo cáo đã hoàn thành</div>
+      <div class="tl">
+        <div class="tl-dot" style="background:#43a047"></div>
+        <div><div class="tl-en">WO-20250510-003 · QC-02 · 12/05/2025 · ${bdg('done','Closed')}</div>
+          <div class="tl-vi">Vibration sensor recalibrated · Đã hiệu chỉnh cảm biến rung. Materials: PCB-402 sensor. Confirmed by: Quản lý KT</div></div>
+      </div>
+    </div>`;
+}
+
+function submitReport() {
+  toast('Report submitted! Awaiting approval.','Báo cáo đã gửi! Đang chờ quản lý xác nhận.','success');
+  setTimeout(() => toast('Manager confirmed – WO Closed ✅','Quản lý đã xác nhận – WO đã đóng','success'), 2200);
+}
+
+// ═══════════════════════════════════════════════════════
+//  TRENDING (US-08a)
+// ═══════════════════════════════════════════════════════
+function renderTrending() {
+  const max = ERRORS[0].cnt;
+  document.getElementById('page-trending').innerHTML = `
+    <div class="sec-hd">
+      <div><div class="sec-title-en">Error Trending Analysis</div><div class="sec-title-vi">Phân tích xu hướng lỗi · US-08a</div></div>
+      <select class="fi" style="width:140px" onchange="toast('Updating data...','Đang cập nhật dữ liệu...','info')">
+        <option>This month · Tháng này</option><option>This quarter · Quý này</option><option>Year 2025</option>
+      </select>
+    </div>
+    <div class="sg2">
+      <div class="card">
+        <div class="card-hd">📊 Top ${ERRORS.length} Failures · Top lỗi hay gặp</div>
+        <div class="bar-chart">
+          ${ERRORS.map((e,i)=>{
+            const c=['#ef5350','#ff7043','#42a5f5','#66bb6a','#78909c'][i];
+            return `<div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:3px;font-size:10px">
+                <span><b style="color:var(--blue2);font-family:var(--mono)">#${i+1}</b> ${e.type}</span>
+                <b style="color:${c}">${e.cnt}×</b>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width:${Math.round(e.cnt/max*100)}%;background:${c}"><span class="bar-val">${e.cnt}</span></div></div>
+              <div style="font-size:9px;color:var(--gray400);margin-top:2px">${e.vi} · ${e.mc.join(', ')} · Last: ${e.last}</div>
+            </div>`;}).join('')}
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-hd">📅 Recent Timeline · Sự cố gần đây</div>
+        ${ERRORS.map((e,i)=>{
+          const c=['#ef5350','#ff7043','#42a5f5','#66bb6a','#78909c'][i];
+          return `<div class="tl" style="cursor:pointer;padding:4px 0;border-bottom:1px solid var(--gray100)" onclick="toast('${e.type}','${e.vi}: ${e.cnt} lần trong kỳ','info')">
+            <div class="tl-dot" style="background:${c}"></div>
+            <div><div class="tl-en">${e.last} – ${e.type}</div>
+            <div class="tl-vi">${e.vi} · Machines: ${e.mc.join(', ')} · ${e.cnt}×</div></div>
+          </div>`;}).join('')}
+      </div>
+    </div>
+    <div class="card" style="border-left:4px solid var(--amber3)">
+      <div class="card-hd">💡 Recommendations · Khuyến nghị hành động</div>
+      <div class="info-bar info-w">⚠️ <div><b>Temperature Overrun</b> appeared <b>14×</b> this month — 40% higher than previous month.
+        Recommend full cooling system check on Line A.
+        <span style="display:block;color:var(--gray500);font-size:10px;margin-top:3px">Nhiệt độ vượt ngưỡng xuất hiện 14 lần – cao hơn 40% so với tháng trước. Cần kiểm tra toàn bộ hệ thống làm mát Line A.</span></div></div>
+    </div>`;
+}
+
+// ═══════════════════════════════════════════════════════
+//  PREDICTIVE (US-08b)
+// ═══════════════════════════════════════════════════════
+let predDismissed = [];
+function renderPred() {
+  const active = PRED.filter(p => !predDismissed.includes(p.mc));
+  const rc = {High:'#ef5350',Medium:'#ff7043',Low:'#43a047'};
+  const rb = {High:'bdg-r',Medium:'bdg-a',Low:'bdg-g'};
+
+  document.getElementById('page-predictive').innerHTML = `
+    <div class="sec-hd"><div><div class="sec-title-en">Predictive Maintenance</div><div class="sec-title-vi">Bảo trì dự đoán · US-08b</div></div></div>
+    <div class="info-bar info-i">ℹ️ <div>Predictions based on <b>90-day</b> operation history + realtime sensor data from MES<br>
+      <span style="color:var(--gray500);font-size:10px">Dự đoán dựa trên lịch sử 90 ngày vận hành + dữ liệu sensor realtime từ MES</span></div></div>
+    ${active.length===0?`<div class="card" style="text-align:center;padding:32px"><div style="font-size:28px;margin-bottom:8px">🎉</div>
+      <div style="font-size:14px;font-weight:700">No active alerts · Không có cảnh báo</div>
+      <div style="font-size:11px;color:var(--gray400);margin-top:6px">All machines running within normal parameters</div></div>`:''}
+    ${active.map(p=>`
+      <div class="risk-card" style="border-left-color:${rc[p.risk]}">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px">
+          <div>
+            <span style="font-size:16px;font-weight:800">${p.mc}</span>
+            <span class="bdg ${rb[p.risk]}" style="margin-left:8px;text-transform:uppercase">${p.risk} Risk</span>
+            <div style="font-size:10px;color:var(--gray500);margin-top:3px">${p.type} · ${p.vi}</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-size:9px;color:var(--gray400)">Confidence · Độ tin cậy</div>
+            <div style="font-size:22px;font-weight:800;color:${rc[p.risk]}">${p.conf}%</div>
+          </div>
+        </div>
+        <div class="prog" style="margin-bottom:10px"><div class="prog-bar" style="width:${p.conf}%;background:${rc[p.risk]}"></div></div>
+        <div class="sg2" style="gap:0;margin-bottom:10px">
+          <div class="dr"><span class="dr-lbl">Predicted failure · Dự kiến</span><b style="color:${rc[p.risk]}">${p.nf}</b></div>
+          <div class="dr"><span class="dr-lbl">Similar history · Lịch sử</span>${p.hist} occurrences</div>
+          <div class="dr" style="grid-column:1/-1"><span class="dr-lbl">Recommended action · Khuyến nghị</span><span>${p.act}</span></div>
+        </div>
+        <div style="display:flex;gap:7px">
+          <button class="btn btn-primary btn-sm" onclick="toast('Preventive WO created for ${p.mc}','Đã tạo WO phòng ngừa cho ${p.mc}','success');nav(null,'wo')">📋 Create Preventive WO</button>
+          <button class="btn btn-secondary btn-sm" onclick="predDismissed.push('${p.mc}');toast('Alert dismissed','Đã bỏ qua cảnh báo','info');renderPred()">Dismiss</button>
+        </div>
+      </div>`).join('')}
+    <div class="card" style="border:1px dashed var(--gray300);background:var(--gray50)">
+      <div class="card-hd" style="color:var(--gray400)">⚫ Insufficient data · Chưa đủ dữ liệu dự đoán</div>
+      <div style="font-size:10px;color:var(--gray400)">WD-02, AS-01 — Requires minimum <b>30 days</b> operational data to activate prediction · Cần tối thiểu 30 ngày dữ liệu để kích hoạt dự đoán.</div>
+    </div>`;
+}
+
+// ═══════════════════════════════════════════════════════
+//  BOOT
+// ═══════════════════════════════════════════════════════
+renderDash();
+</script>
+</body>
+</html>
